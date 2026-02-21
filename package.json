@@ -1,0 +1,23 @@
+{
+    "name": "esoter",
+    "version": "1.0.0",
+    "description": "Divine Timing - 7-Day Alchemical Calendar & Sacred Electional Planner",
+    "main": "engine.js",
+    "scripts": {
+        "start": "serve .",
+        "dev": "serve ."
+    },
+    "keywords": [
+        "alchemy",
+        "astrology",
+        "electional",
+        "hermetic",
+        "vedic",
+        "planetary-hours"
+    ],
+    "author": "Antigravity",
+    "license": "MIT",
+    "dependencies": {
+        "serve": "^14.2.1"
+    }
+}

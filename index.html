@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divine Timing | Your Personal Spiritual Timing Assistant</title>
+    <meta name="description"
+        content="Align your actions with cosmic rhythms. Real-time planetary hours, Kabbalistic angels, Vedic Nakshatras, and Hermetic Olympic Spirits — all in one dashboard.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme">
+    <div class="background-elements">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="stars" id="stars-layer"></div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <span class="symbol">✧</span>
+            <h1>Divine Timing</h1>
+        </div>
+        <div class="current-status" id="header-status">
+            Calculating cosmic alignment…
+        </div>
+    </header>
+
+    <main>
+        <!-- ═══ HERO — Planetary Hour Clock ═══ -->
+        <section id="hero">
+            <div class="main-card glass">
+                <div class="card-header">
+                    <span class="eyebrow" id="current-day">Saturday, Feb 14, 2026</span>
+                    <h2 id="current-hour-title">Hour of Saturn</h2>
+                    <div id="mastery-markers" style="display:flex; flex-wrap:wrap; gap:8px; margin: 10px 0;">
+                        <span id="dignity-badge"
+                            style="font-size:0.65rem; padding:4px 10px; border-radius:100px; background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.3); color:var(--accent-gold); text-transform:uppercase; letter-spacing:1px;">Calculating
+                            Dignity…</span>
+                        <span id="lunar-status"
+                            style="font-size:0.65rem; padding:4px 10px; border-radius:100px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:var(--text-secondary); text-transform:uppercase; letter-spacing:1px;">Lunar
+                            Phase…</span>
+                    </div>
+                    <p class="hour-description" id="hour-description">Align with the cosmic rhythm.</p>
+                    <p class="subtitle" id="hour-time-range">—</p>
+                </div>
+
+                <div class="main-visual">
+                    <div class="planet-icon" id="ruling-planet-icon">♄</div>
+                    <div class="countdown-container">
+                        <svg class="countdown-svg" viewBox="0 0 100 100">
+                            <circle class="bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="progress" id="timer-progress" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                        <div class="time-left" id="time-remaining">—</div>
+                    </div>
+                </div>
+
+                <div class="favorable-actions">
+                    <h3>Auspicious For:</h3>
+                    <ul id="action-list">
+                        <li>Loading…</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ THREE TRADITION CARDS ═══ -->
+        <section id="traditions" class="grid-layout">
+
+            <!-- Kabbalistic View -->
+            <div class="card glass trad-card clickable" id="kabbalah-card">
+                <div class="trad-header">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="trad-icon">🕎</span>
+                        <h3>Kabbalistic View</h3>
+                    </div>
+                    <button class="btn-info-circle" onclick="showEsotericDetail('Kabbalah'); event.stopPropagation();"
+                        title="About Kabbalistic Timing">ℹ</button>
+                </div>
+                <div class="trad-content">
+                    <div class="entity-name" id="angel-name">—</div>
+                    <div class="entity-meaning" id="angel-meaning">—</div>
+                    <div class="entity-details">
+                        <div class="detail-row"><span class="info-term" onclick="showEsotericDetail('Sephira')">Sephira
+                                <span class="info-icon">ℹ</span></span> <span id="angel-sephira">—</span></div>
+                        <div class="detail-row"><span class="info-term" onclick="showEsotericDetail('Choir')">Choir
+                                <span class="info-icon">ℹ</span></span> <span id="angel-choir">—</span></div>
+                        <div class="detail-row"><span class="info-term" onclick="showEsotericDetail('Psalm')">Psalm
+                                <span class="info-icon">ℹ</span></span> <span id="angel-psalm">—</span></div>
+                        <div class="detail-row"><span>Element:</span> <span id="angel-element">—</span></div>
+                    </div>
+                    <button class="btn btn-primary btn-sm btn-play" id="play-psalm">
+                        <span class="icon">▶</span> Hear Invocation
+                    </button>
+                </div>
+                <div class="card-hint">Click card for full details</div>
+            </div>
+
+            <!-- Vedic View -->
+            <div class="card glass trad-card clickable" id="vedic-card">
+                <div class="trad-header">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="trad-icon">🕉️</span>
+                        <h3>Vedic View</h3>
+                    </div>
+                    <button class="btn-info-circle" onclick="showEsotericDetail('Vedic'); event.stopPropagation();"
+                        title="About Vedic Timing">ℹ</button>
+                </div>
+                <div class="trad-content">
+                    <div class="entity-name" id="vedic-planet">—</div>
+                    <div class="entity-meaning" id="nakshatra-name">—</div>
+                    <div class="entity-details">
+                        <div class="detail-row"><span class="info-term" onclick="showEsotericDetail('Hora')">Hora <span
+                                    class="info-icon">ℹ</span></span> <span id="vedic-hora">—</span></div>
+                        <div class="detail-row"><span class="info-term" onclick="showEsotericDetail('Deity')">Deity
+                                <span class="info-icon">ℹ</span></span> <span id="vedic-deity">—</span></div>
+                        <div class="detail-row"><span class="info-term" onclick="showEsotericDetail('Symbol')">Symbol
+                                <span class="info-icon">ℹ</span></span> <span id="vedic-symbol">—</span></div>
+                        <div class="detail-row"><span class="info-term"
+                                onclick="showEsotericDetail('Gemstone')">Gemstone <span
+                                    class="info-icon">ℹ</span></span> <span id="vedic-gemstone">—</span></div>
+                    </div>
+                    <button class="btn btn-outline btn-sm" id="view-mantra">
+                        🕉 Hear Mantra
+                    </button>
+                </div>
+                <div class="card-hint">Click card for Nakshatras</div>
+            </div>
+
+            <!-- Hermetic View -->
+            <div class="card glass trad-card clickable" id="hermetic-card">
+                <div class="trad-header">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="trad-icon">🔯</span>
+                        <h3>Hermetic View</h3>
+                    </div>
+                    <button class="btn-info-circle" onclick="showEsotericDetail('Hermetic'); event.stopPropagation();"
+                        title="About Hermetic Timing">ℹ</button>
+                </div>
+                <div class="trad-content">
+                    <div class="entity-name" id="olympic-spirit">—</div>
+                    <div class="entity-meaning" id="spirit-governance">—</div>
+                    <div class="entity-details">
+                        <div class="detail-row"><span class="info-term" onclick="showEsotericDetail('Sigil')">Sigil
+                                <span class="info-icon">ℹ</span></span> <span id="hermetic-sigil">—</span></div>
+                        <div class="detail-row"><span class="info-term" onclick="showEsotericDetail('Metal')">Metal
+                                <span class="info-icon">ℹ</span></span> <span id="hermetic-metal">—</span></div>
+                        <div class="detail-row"><span class="info-term"
+                                onclick="showEsotericDetail('Gemstone')">Gemstone <span
+                                    class="info-icon">ℹ</span></span> <span id="hermetic-gemstone">—</span></div>
+                        <div class="detail-row"><span class="info-term" onclick="showEsotericDetail('Color')">Color
+                                <span class="info-icon">ℹ</span></span> <span id="hermetic-color">—</span></div>
+                    </div>
+                    <button class="btn btn-outline btn-sm" id="view-seal">
+                        🔯 Hear Invocation
+                    </button>
+                    <button class="btn btn-outline btn-sm" id="aphorism-oracle-btn"
+                        style="margin-top:10px; width:100%; letter-spacing:1px; border-color:var(--accent-gold); color:var(--accent-gold);">
+                        📜 Seek Oracle
+                    </button>
+
+                </div>
+                <div class="card-hint">Click card for Arbatel powers</div>
+            </div>
+
+            <!-- Lunar Mansion View (New) -->
+            <div class="card glass trad-card clickable" id="mansion-card">
+                <div class="trad-header">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="trad-icon">🌙</span>
+                        <h3>Lunar Mansion</h3>
+                    </div>
+                    <button class="btn-info-circle" onclick="showLunarMansionGuide(); event.stopPropagation();"
+                        title="Lunar Mansion Guide">ℹ</button>
+                </div>
+                <div class="trad-content">
+                    <div class="entity-name" id="mansion-name">—</div>
+                    <div class="entity-meaning" id="mansion-meaning">—</div>
+                    <p class="mansion-advice" id="mansion-advice">—</p>
+                    <div class="mansion-img-desc" id="mansion-img">—</div>
+                </div>
+                <div class="card-hint">Arabic / Picatrix Tradition</div>
+            </div>
+        </section>
+
+        <!-- ═══ INTENTIONS ═══ -->
+        <section id="intentions">
+            <div class="intentions-picker card glass">
+                <h3>What do you seek?</h3>
+                <div class="intentions-grid">
+                    <button class="intention-btn active" data-type="prosperity">💰 Prosperity</button>
+                    <button class="intention-btn" data-type="healing">💚 Healing</button>
+                    <button class="intention-btn" data-type="love">💜 Love</button>
+                    <button class="intention-btn" data-type="wisdom">📖 Wisdom</button>
+                    <button class="intention-btn" data-type="protection">🛡 Protection</button>
+                    <button class="intention-btn" data-type="creativity">🎨 Creativity</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass">
+        <div class="footer-info">
+            <p>Precision-calculated with SunCalc · Data from sacred traditions · GPS-enabled</p>
+        </div>
+        <div class="location-picker" id="location-picker">
+            <span class="location-icon">📍</span>
+            <span id="location-name" class="location-display">Belgrade, Serbia</span>
+            <div class="location-input-wrapper">
+                <input type="text" id="location-input" class="location-input hidden" placeholder="Type a city name…"
+                    autocomplete="off" spellcheck="false">
+                <div id="location-dropdown" class="location-dropdown hidden"></div>
+            </div>
+            <button class="btn-text" id="change-location" title="Click to type a location">✏️ Edit</button>
+            <button class="btn-text" id="gps-location" title="Auto-detect via GPS">📡 GPS</button>
+            <button class="btn-text" id="my-profile-btn" title="Set Birth Data">👤 My Profile</button>
+            <button class="btn-text" id="audio-guide-btn" title="Learn about Planetary Tones">🎵 Audio Guide</button>
+            <button class="btn-text" id="master-guide-btn" title="The Complete Esoteric Guide">📖 Master Guide</button>
+            <button class="btn-text" id="aphorism-oracle-footer-btn" title="Seek the Septenary of Secrets">📜 Hermetic
+                Secrets</button>
+
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal-overlay" class="hidden">
+        <div class="modal glass">
+            <button id="close-modal" aria-label="Close modal">&times;</button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Hidden Template for Profile Modal -->
+    <template id="profile-modal-template">
+        <h2 class="modal-title">Your Cosmic Profile</h2>
+        <p class="modal-subtitle">Enter birth details to unlock personalized timing.</p>
+
+        <div class="modal-section">
+            <form id="profile-form" onsubmit="event.preventDefault();">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="prof-name" placeholder="Your Name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Birth Date</label>
+                        <input type="date" id="prof-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Birth Time</label>
+                        <input type="time" id="prof-time" required>
+                    </div>
+                </div>
+                <!-- Future: Birth Location -->
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Save Profile</button>
+            </form>
+        </div>
+
+        <div id="natal-results" class="modal-section hidden">
+            <h4>Your Guardians</h4>
+            <div class="modal-grid">
+                <span>Natal Angel:</span><span id="res-angel">-</span>
+                <span>Nakshatra:</span><span id="res-nakshatra">-</span>
+                <span>Sun Sign:</span><span id="res-sun">-</span>
+                <span>Moon Sign:</span><span id="res-moon">-</span>
+            </div>
+
+            <div class="mansion-result-card">
+                <h5>Natal Lunar Mansion</h5>
+                <div class="res-mansion-name" id="res-mansion-name">-</div>
+                <p class="res-mansion-meaning" id="res-mansion-meaning">-</p>
+                <div class="res-mansion-advice" id="res-mansion-advice">-</div>
+            </div>
+
+            <p style="font-size:0.85rem; opacity:0.7; margin-top:1rem;">
+                *Calculated using Tropical Sun & Sidereal Moon (Lahiri).
+            </p>
+        </div>
+    </template>
+
+    <!-- SunCalc via CDN (lightweight, ~7KB) -->
+    <script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.min.js"></script>
+
+    <!-- Angel data (pre-compiled from JSON to avoid CORS issues with file://) -->
+    <script src="angels_data.js"></script>
+
+    <!-- Main Engine -->
+    <script src="engine.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,17 @@
+node_modules/
+.DS_Store
+.env
+.gemini/
+*.py
+*.pdf
+*.txt
+!Arbatel_text.txt
+*.json
+!aphorisms.json
+!arbatel_parsed.json
+!gematria_all_72_angels.json
+!72_angels_COMPLETE_with_gematria.json
+!package.json
+!vercel.json
+docs/
+temp/
